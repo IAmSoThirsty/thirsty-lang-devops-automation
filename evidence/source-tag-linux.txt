@@ -1,0 +1,34 @@
+Profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16 / SQLite 3.55.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Candidate test results:
+Thirsty-Lang 0.9.25
+PASS PROD.DEVOPS.PREFLIGHT
+PASS PROD.DEVOPS.DRYRUN
+PASS PROD.DEVOPS.APPROVAL
+PASS PROD.DEVOPS.STALE
+PASS PROD.DEVOPS.INPUT
+PASS PROD.DEVOPS.HEALTH-ALERT
+PASS PROD.DEVOPS.BACKUP
+PASS PROD.DEVOPS.ATOMIC-AUDIT
+PASS PROD.DEVOPS.TIMEOUT
+PASS PROD.DEVOPS.TARL-REFUSAL
+10/10 passed
+
+Selected frozen TL0925-C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.LANG.PURE
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed source SHA-256:
+  70b207b0d800f0945224f7ea14b152deb95ca666f79f93e066bbec2b4a9b34b8  src/tl_devops/cli.py
+  0f1ed8b467c6db65098cbf6891748adbced577ceaa3d79b98c8158ec4748c94d  src/tl_devops/decide.thirsty
+  a43fa931bb6a7550fb78d0e5b5f77ecc95f65dce66efec91c63596a317ed80ad  src/tl_devops/decide.tarl
+  75b7e2375e2c6b6231bd3441cf6295bec7b7c3191264c9d74379d117995f51a7  tests/verify.py
+  0fcf1e048f24b271bfd6dd66c7613ee6b88bb42861171e51a6d05486ee569f12  pyproject.toml
+Scope: isolated fixture stack on Linux; no production deployment, cloud integration, or non-Linux gate was exercised.

@@ -1,0 +1,35 @@
+module deployment: governed
+import "thirst::json" as json
+import "thirst::collections" as collections
+
+glass refuse(reason) { return {"action":"deny","reason":reason} }
+glass permit(action) { return {"action":action,"reason":"approved"} }
+
+glass valid(candidate) {
+    thirsty (collections.kind(candidate) != "dict") { return false }
+    thirsty (length(collections.keys(candidate)) != 3 or not collections.has(candidate,"version") or not collections.has(candidate,"message") or not collections.has(candidate,"ready")) { return false }
+    thirsty (collections.kind(candidate.version) != "string" or collections.kind(candidate.message) != "string" or collections.kind(candidate.ready) != "bool") { return false }
+    return length(candidate.version) > 0 and length(candidate.version) <= 40 and length(candidate.message) > 0 and length(candidate.message) <= 480
+}
+
+glass decide(request) {
+    thirsty (request.operation != "deploy" and request.operation != "rollback" and request.operation != "restore") { return refuse("unsupported_operation") }
+    thirsty (not valid(request.candidate)) { return refuse("invalid_manifest") }
+    thirsty (collections.kind(request.previous) == "dict") {
+        thirsty (request.previous.version == request.candidate.version and request.previous.message == request.candidate.message and request.previous.ready == request.candidate.ready) { return refuse("no_change") }
+    }
+    thirsty (request.phase == "preview") { return permit("preview") }
+    thirsty (request.phase == "approve") {
+        thirsty (not request.approval_active or request.approval_digest != request.review) { return refuse("review_mismatch") }
+        return permit("approve")
+    }
+    thirsty (request.phase == "apply") {
+        thirsty (not request.approval_active or request.approval_digest != request.review) { return refuse("approval_missing_or_stale") }
+        return permit(request.operation)
+    }
+    return refuse("unsupported_phase")
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))

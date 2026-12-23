@@ -1,0 +1,199 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEVOPSAUTOMATION-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-devops-automation",
+    "owner": "Thirsty",
+    "title": "Read-only preflight and manifest planning",
+    "contract": "Preflight and deterministic diff read the selected database without modifying it. Guest validation rejects malformed manifests.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DEVOPS.PREFLIGHT",
+        "expected": "Read-only preflight checks the runtime and database without changing bytes.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.DRYRUN",
+        "expected": "Preview is repeatable and does not change or add any workspace file.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.INPUT",
+        "expected": "Non-Boolean readiness and duplicate JSON keys are refused without effects.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEVOPSAUTOMATION-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-devops-automation",
+    "owner": "Thirsty",
+    "title": "Approval-bound release and audit",
+    "contract": "Deploy, rollback or restore commits only the exact reviewed effect under unexpired authority, or refuses with no side effects.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DEVOPS.APPROVAL",
+        "expected": "Missing, changed-target, and changed-content approvals are refused; a matching grant commits.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.STALE",
+        "expected": "A prior generation or an expired grant cannot change the release.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.TARL-REFUSAL",
+        "expected": "The pinned guest with output denied cannot authorize a deployment or consume its grant.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.ATOMIC-AUDIT",
+        "expected": "An audit insertion failure rolls back the release, alerts, and grant; a retry commits matching HAP-1 objects.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEVOPSAUTOMATION-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-devops-automation",
+    "owner": "Thirsty",
+    "title": "Local health, alerts and recovery",
+    "contract": "Serve real loopback health, report isolated alerts, and recover a release by rollback or checked portable backup.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DEVOPS.HEALTH-ALERT",
+        "expected": "Actual loopback service goes from healthy to degraded to recovered; other targets have no alert leakage.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.BACKUP",
+        "expected": "A separate database restores the fixture exactly and rejects a tampered backup.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DEVOPS.TIMEOUT",
+        "expected": "Loopback probe and guest startup time out without repository or database changes.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  }
+]
